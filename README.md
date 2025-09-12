@@ -12,6 +12,44 @@ This package implements a physics-based marble balancing game with the following
 - **Data Tracking**: Comprehensive logging system using UXF (Unity Experiment Framework)
 - **Modular Design**: Easily replaceable input sources and customizable game parameters
 
+// ... existing code ...
+
+## Example Scene Testing
+
+![Game Screenshot](pictures/game.png)
+
+The included `SampleScene.unity` provides a ready-to-test setup with the following configuration:
+
+### Scene Configuration
+- **PlateController**: Disabled (manual transform control)  
+- **MarblePhysicsSimulation**: `useUDP` set to `false` (uses Unity Time.time instead of UDP timing)
+
+> Note: to test things without the udp package, you may need to comment out some of this code so that the code can compile.
+
+### Testing the Game
+
+1. **Start the Scene**: Open `SampleScene.unity` and enter Play mode
+
+2. **Spawn the Ball**: 
+   - Navigate to the `Task` GameObject in the hierarchy
+   - Find the `PelvisControlGameManager` component  
+   - Click the **"Start Game"** button in the inspector
+   - This spawns the ball above the platform and begins the redrop sequence
+
+3. **Control the Platform**:
+   - Select the `Plate` GameObject in the hierarchy
+   - Manually adjust the **Transform Position X** value in the inspector
+   - Watch how the ball responds to platform movement in real-time
+
+4. **Observe Physics**:
+   - The ball will roll based on platform tilt and position
+   - Try different movement patterns to see friction and momentum effects
+   - When the ball escapes the platform edges, it will automatically respawn
+
+### Integration with Custom Input
+
+This manual control setup demonstrates how platform position can be
+
 ## Core Components
 
 ### Game Management
